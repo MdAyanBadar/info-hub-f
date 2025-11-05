@@ -1,0 +1,46 @@
+{
+  "hash": "ad183214",
+  "configHash": "3d3382b8",
+  "lockfileHash": "73e5ff56",
+  "browserHash": "f0aaf943",
+  "optimized": {
+    "react": {
+      "src": "../../node_modules/react/index.js",
+      "file": "react.js",
+      "fileHash": "af3ffcda",
+      "needsInterop": true
+    },
+    "react-dom/client": {
+      "src": "../../node_modules/react-dom/client.js",
+      "file": "react-dom_client.js",
+      "fileHash": "339f9e21",
+      "needsInterop": true
+    },
+    "framer-motion": {
+      "src": "../../node_modules/framer-motion/dist/es/index.mjs",
+      "file": "framer-motion.js",
+      "fileHash": "1aa3f08b",
+      "needsInterop": false
+    },
+    "axios": {
+      "src": "../../node_modules/axios/index.js",
+      "file": "axios.js",
+      "fileHash": "b3b566dc",
+      "needsInterop": false
+    },
+    "react-icons/wi": {
+      "src": "../../node_modules/react-icons/wi/index.mjs",
+      "file": "react-icons_wi.js",
+      "fileHash": "f85088fc",
+      "needsInterop": false
+    }
+  },
+  "chunks": {
+    "chunk-32E4H3EV": {
+      "file": "chunk-32E4H3EV.js"
+    },
+    "chunk-G3PMV62Z": {
+      "file": "chunk-G3PMV62Z.js"
+    }
+  }
+}
