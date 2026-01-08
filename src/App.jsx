@@ -1,156 +1,178 @@
 import { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
+import { Cloud, DollarSign, MessageSquare, ChefHat, Globe, Film, Sparkles } from "lucide-react";
 import WeatherModule from "./components/WeatherModule";
 import CurrencyConverter from "./components/CurrencyConverter";
 import QuoteGenerator from "./components/QuoteGenerator";
+import RecipeFinder from "./components/RecipeFinder";
+import CountryExplorer from "./components/Country";
+import MovieSearch from "./components/Movie";
 
 export default function App() {
   const [activeTab, setActiveTab] = useState("Weather");
-  const [weatherBg, setWeatherBg] = useState("from-sky-400 via-blue-500 to-indigo-600");
 
-  // 🌀 Handle dynamic weather background change
-  const handleWeatherChange = (bgGradient) => {
-    setWeatherBg(bgGradient);
-  };
+  const tabs = [
+    { id: "Weather", label: "Weather", icon: Cloud, gradient: "from-sky-400 via-blue-500 to-indigo-600" },
+    { id: "Currency", label: "Currency", icon: DollarSign, gradient: "from-green-400 via-emerald-500 to-teal-600" },
+    { id: "Quote", label: "Quotes", icon: MessageSquare, gradient: "from-pink-400 via-rose-500 to-purple-600" },
+    { id: "Recipe", label: "Recipes", icon: ChefHat, gradient: "from-orange-400 via-amber-500 to-yellow-600" },
+    { id: "Country", label: "Countries", icon: Globe, gradient: "from-cyan-400 via-teal-500 to-blue-600" },
+    { id: "Movie", label: "Movies", icon: Film, gradient: "from-violet-400 via-purple-500 to-fuchsia-600" }
+  ];
 
-  // 🎛️ Render module based on active tab
   const renderModule = () => {
     switch (activeTab) {
-      case "Weather":
-        return <WeatherModule onWeatherChange={handleWeatherChange} />;
-      case "Currency":
-        return <CurrencyConverter />;
-      case "Quote":
-        return <QuoteGenerator />;
-      default:
-        return null;
+      case "Weather": return <WeatherModule />;
+      case "Currency": return <CurrencyConverter />;
+      case "Quote": return <QuoteGenerator />;
+      case "Recipe": return <RecipeFinder />;
+      case "Country": return <CountryExplorer />;
+      case "Movie": return <MovieSearch />;
+      default: return null;
     }
   };
 
-  const tabs = ["Weather", "Currency", "Quote"];
-
-  // 🎨 Default tab gradient colors
-  const tabColors = {
-    Weather: weatherBg,
-    Currency: "from-green-400 via-emerald-500 to-teal-600",
-    Quote: "from-pink-400 via-purple-500 to-rose-600",
-  };
-
-  const getTabGradient = () => {
-    switch (activeTab) {
-      case "Weather":
-        return "from-sky-400 via-indigo-500 to-blue-600";
-      case "Currency":
-        return "from-green-400 via-emerald-500 to-teal-600";
-      case "Quote":
-        return "from-pink-400 via-purple-500 to-rose-500";
-      default:
-        return "from-indigo-400 via-blue-500 to-purple-600";
-    }
-  };
+  const activeTabData = tabs.find(tab => tab.id === activeTab);
 
   return (
-    <div className="min-h-screen flex flex-col items-center bg-gradient-to-br from-indigo-100 via-sky-100 to-gray-200 text-gray-800 font-inter relative overflow-x-hidden">
+    <div className="min-h-screen bg-gradient-to-br from-slate-900 via-blue-900 to-slate-900 text-white font-sans relative overflow-hidden">
+      
+      {/* Animated background elements */}
+      <div className="absolute inset-0 overflow-hidden pointer-events-none">
+        <motion.div
+          animate={{
+            scale: [1, 1.2, 1],
+            rotate: [0, 90, 0],
+            opacity: [0.03, 0.06, 0.03]
+          }}
+          transition={{ duration: 20, repeat: Infinity, ease: "linear" }}
+          className="absolute -top-1/2 -left-1/2 w-full h-full bg-gradient-to-br from-cyan-500/20 to-blue-500/20 rounded-full blur-3xl"
+        />
+        <motion.div
+          animate={{
+            scale: [1.2, 1, 1.2],
+            rotate: [90, 0, 90],
+            opacity: [0.03, 0.06, 0.03]
+          }}
+          transition={{ duration: 20, repeat: Infinity, ease: "linear" }}
+          className="absolute -bottom-1/2 -right-1/2 w-full h-full bg-gradient-to-br from-purple-500/20 to-pink-500/20 rounded-full blur-3xl"
+        />
+      </div>
 
-      {/* 🌐 Header */}
-      <header className="pt-28 text-center z-10">
-        <h1 className="text-4xl md:text-5xl font-extrabold text-indigo-700 tracking-tight drop-shadow-lg flex justify-center items-center gap-3">
-          🌐 InfoHub
-        </h1>
-        <p className="text-gray-600 mt-2 text-lg font-medium">
-          Your quick global info assistant
+      {/* Header */}
+      <motion.header 
+        initial={{ opacity: 0, y: -20 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.8 }}
+        className="pt-8 pb-6 text-center relative z-10"
+      >
+        <div className="flex items-center justify-center gap-3 mb-3">
+          <motion.div
+            animate={{ rotate: [0, 360] }}
+            transition={{ duration: 20, repeat: Infinity, ease: "linear" }}
+            className="bg-gradient-to-br from-cyan-400 to-blue-500 p-3 rounded-2xl shadow-lg"
+          >
+            <Sparkles className="w-8 h-8 text-white" />
+          </motion.div>
+          <h1 className="text-5xl md:text-6xl font-bold bg-gradient-to-r from-cyan-400 via-blue-400 to-purple-400 bg-clip-text text-transparent">
+            InfoHub
+          </h1>
+        </div>
+        <p className="text-slate-300 text-lg font-medium">
+          Your intelligent global information assistant
         </p>
-      </header>
+      </motion.header>
 
-      {/* 🌈 Fixed Floating Navigation */}
-      {/* 🌈 Fixed Floating Navigation */}
-<motion.nav
-  layout
-  className="fixed top-6 left-0 right-0 z-50 flex justify-center"
->
-  <div className="inline-flex items-center gap-3 bg-white/25 backdrop-blur-2xl border border-white/30 shadow-lg shadow-indigo-200/40 px-5 py-2 rounded-full transition-all duration-500 hover:shadow-2xl">
-    {tabs.map((tab) => {
-      const isActive = activeTab === tab;
-      return (
-        <motion.button
-          key={tab}
-          onClick={() => setActiveTab(tab)}
-          whileHover={{ scale: 1.07 }}
-          whileTap={{ scale: 0.95 }}
-          transition={{ type: "spring", stiffness: 350, damping: 25 }}
-          className={`relative px-6 py-2 text-sm md:text-base font-semibold rounded-full transition-all duration-300 flex items-center gap-1 ${
-            isActive
-              ? "text-white"
-              : "text-gray-800 hover:text-indigo-700"
-          }`}
-        >
-          {isActive && (
-            <motion.div
-              layoutId="activeTab"
-              className={`absolute inset-0 bg-gradient-to-r ${getTabGradient()} rounded-full shadow-md`}
-              transition={{ type: "spring", stiffness: 400, damping: 25 }}
-            />
-          )}
-          <span className="relative z-10 flex items-center justify-center gap-2">
-            {tab === "Weather" && "☁️"}
-            {tab === "Currency" && "💱"}
-            {tab === "Quote" && "💬"}
-            <span>{tab}</span>
-          </span>
-        </motion.button>
-      );
-    })}
-  </div>
-</motion.nav>
+      {/* Navigation Tabs */}
+      <motion.nav
+        initial={{ opacity: 0, y: -10 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ delay: 0.2 }}
+        className="sticky top-4 z-50 flex justify-center px-4 mb-8"
+      >
+        <div className="inline-flex items-center gap-2 bg-white/10 backdrop-blur-2xl border border-white/20 shadow-2xl px-3 py-3 rounded-3xl">
+          {tabs.map((tab) => {
+            const isActive = activeTab === tab.id;
+            const Icon = tab.icon;
+            
+            return (
+              <motion.button
+                key={tab.id}
+                onClick={() => setActiveTab(tab.id)}
+                whileHover={{ scale: 1.05 }}
+                whileTap={{ scale: 0.95 }}
+                className="relative"
+              >
+                {isActive && (
+                  <motion.div
+                    layoutId="activeTabBg"
+                    className={`absolute inset-0 bg-gradient-to-r ${tab.gradient} rounded-2xl shadow-lg`}
+                    transition={{ type: "spring", stiffness: 400, damping: 30 }}
+                  />
+                )}
+                <div className={`relative z-10 flex items-center gap-2 px-4 py-2.5 rounded-2xl transition-colors ${
+                  isActive ? "text-white" : "text-slate-300 hover:text-white"
+                }`}>
+                  <Icon className="w-4 h-4" />
+                  <span className="hidden sm:inline text-sm font-semibold">{tab.label}</span>
+                </div>
+              </motion.button>
+            );
+          })}
+        </div>
+      </motion.nav>
 
-
-      {/* 💫 Morphing Card Area */}
-      <main className="flex flex-1 justify-center items-start w-full px-4 py-32 relative z-10">
-        <AnimatePresence mode="popLayout">
+      {/* Main Content Area */}
+      <main className="flex justify-center items-start px-4 pb-12 relative z-10">
+        <AnimatePresence mode="wait">
           <motion.div
             key={activeTab}
-            layoutId="morphing-card"
-            initial={{ opacity: 0, scale: 0.97 }}
-            animate={{ opacity: 1, scale: 1 }}
-            exit={{ opacity: 0, scale: 0.97 }}
-            transition={{ duration: 0.6, ease: [0.25, 1, 0.5, 1] }}
-            className={`relative w-full max-w-xl rounded-[2rem] shadow-2xl p-6 sm:p-8 bg-white/10 backdrop-blur-lg border border-white/20 overflow-hidden`}
+            initial={{ opacity: 0, scale: 0.95, y: 20 }}
+            animate={{ opacity: 1, scale: 1, y: 0 }}
+            exit={{ opacity: 0, scale: 0.95, y: -20 }}
+            transition={{ duration: 0.4, ease: [0.25, 1, 0.5, 1] }}
+            className="w-full max-w-4xl"
           >
-            {/* 🎨 Background transition */}
-            <motion.div
-              key={activeTab + "-bg"}
-              className={`absolute inset-0 rounded-[2rem] -z-10 bg-gradient-to-br ${tabColors[activeTab]}`}
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              transition={{ duration: 0.8 }}
-            />
-
-            {/* 🧠 Content */}
-            <motion.div
-              key={activeTab + "-content"}
-              initial={{ opacity: 0, y: 25 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -25 }}
-              transition={{ duration: 0.4 }}
-            >
-              {renderModule()}
-            </motion.div>
+            <div className="relative">
+              {/* Gradient background */}
+              <motion.div
+                key={activeTab + "-gradient"}
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                transition={{ duration: 0.6 }}
+                className={`absolute inset-0 bg-gradient-to-br ${activeTabData?.gradient} rounded-3xl blur-xl opacity-20`}
+              />
+              
+              {/* Content card */}
+              <div className="relative bg-white/10 backdrop-blur-xl border border-white/20 rounded-3xl shadow-2xl p-6 sm:p-8 lg:p-10 overflow-hidden">
+                <motion.div
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ delay: 0.2 }}
+                >
+                  {renderModule()}
+                </motion.div>
+              </div>
+            </div>
           </motion.div>
         </AnimatePresence>
       </main>
 
-      {/* ⚙️ Footer (Smooth Fade-In Animation) */}
+      {/* Footer */}
       <motion.footer
-        className="py-6 mt-8 mb-3 text-gray-700 text-sm opacity-80 z-10 text-center"
-        initial={{ opacity: 0, y: 20 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
-        transition={{ duration: 1, ease: "easeOut" }}
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ delay: 0.5 }}
+        className="py-8 text-center text-slate-400 text-sm relative z-10"
       >
-        © {new Date().getFullYear()}{" "}
-        <span className="font-semibold text-indigo-700">InfoHub</span> | Built by{" "}
-        <span className="font-semibold">Ayan 💻</span>
+        <div className="flex items-center justify-center gap-2">
+          <span>© {new Date().getFullYear()}</span>
+          <span className="font-semibold bg-gradient-to-r from-cyan-400 to-blue-400 bg-clip-text text-transparent">
+            InfoHub
+          </span>
+          <span>•</span>
+          <span>Built with ❤️ by <span className="font-semibold text-white">Ayan</span></span>
+        </div>
       </motion.footer>
     </div>
   );
